@@ -41,7 +41,7 @@ for (p_name in c("none", "demean", "demean_scale")){
   
   for (type_name in c("text", "image")){
     
-    plot = plot_spectral(df, type = type_name, p = p_name, truncate = 30, xlab = "Order", 
+    plot = plot_spectral(df, type = type_name, p = p_name, truncate = 700, xlab = "Order", 
                          ylab = "Singular Values")
     
     ggsave(plot = plot, filename = file.path(PROJECT_DIR, "figures", paste0(type_name, "_", p_name, "_", "sval.png")), width = 9, height = 6)
@@ -56,6 +56,8 @@ for (p_name in c("none", "demean", "demean_scale")){
     
     plot = plot_spectral(df, type = type_name, p = p_name, truncate = 300, xlab = "Order", 
                          ylab = "L2 Norm")
+    
+    if (p_name == "demean_scale") { plot = plot + scale_y_continuous(limits = c(0, 1)) }
     
     ggsave(plot = plot, filename = file.path(PROJECT_DIR, "figures", paste0(type_name, "_", p_name, "_", "l2_norm.png")), width = 9, height = 6)
   }
